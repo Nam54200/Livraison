@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#27533f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Courses - Ordinateur</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/icon-180.png">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-view="desktop">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Ordinateur</p>
+            <h1>Courses livreur</h1>
+        </div>
+        <div class="header-actions">
+            <button class="icon-button theme-toggle" data-theme-toggle type="button" aria-label="Activer le mode sombre">
+                <span aria-hidden="true">☾</span>
+            </button>
+            <a class="topbar-link" href="/telephone">Vue téléphone</a>
+        </div>
+    </header>
+
+    <main class="desktop-shell">
+        <section class="panel create-panel" aria-labelledby="create-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Nouvelle demande</p>
+                    <h2 id="create-title">Envoyer une course</h2>
+                </div>
+            </div>
+
+            <form id="course-form" class="form-stack">
+                <label class="field">
+                    <span>Titre</span>
+                    <input id="title" name="title" autocomplete="off" required maxlength="80" placeholder="Ex : Dépôt client rue Nationale">
+                </label>
+
+                <label class="field">
+                    <span>Remarque</span>
+                    <textarea id="remark" name="remark" maxlength="320" rows="5" placeholder="Informations utiles pour le livreur"></textarea>
+                </label>
+
+                <fieldset class="segmented-field">
+                    <legend>Demi-journée</legend>
+                    <div class="segmented-control">
+                        <label>
+                            <input type="radio" name="period" value="matin" checked>
+                            <span>Matin</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="period" value="apres_midi">
+                            <span>Après-midi</span>
+                        </label>
+                    </div>
+                    <input id="period-value" type="hidden" value="matin">
+                </fieldset>
+
+                <label class="toggle-row">
+                    <input id="urgent" name="urgent" type="checkbox">
+                    <span class="toggle-ui" aria-hidden="true"></span>
+                    <span>Urgent</span>
+                </label>
+
+                <button class="button primary" type="submit">Envoyer</button>
+                <p id="form-message" class="form-message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel access-panel" aria-labelledby="phone-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Téléphone</p>
+                    <h2 id="phone-title">Adresse mobile</h2>
+                </div>
+            </div>
+            <div id="phone-links" class="link-list"></div>
+        </section>
+
+        <section class="metrics" aria-label="Résumé des courses">
+            <article class="metric">
+                <span id="metric-todo">0</span>
+                <p>À faire</p>
+            </article>
+            <article class="metric">
+                <span id="metric-progress">0</span>
+                <p>En cours</p>
+            </article>
+            <article class="metric">
+                <span id="metric-done">0</span>
+                <p>Terminées</p>
+            </article>
+            <article class="metric urgent">
+                <span id="metric-urgent">0</span>
+                <p>Urgentes</p>
+            </article>
+        </section>
+
+        <section class="period-tabs desktop-period-tabs" aria-label="Demi-journée">
+            <button class="period-tab active" data-period-filter="matin" type="button">Matin</button>
+            <button class="period-tab" data-period-filter="apres_midi" type="button">Après-midi</button>
+        </section>
+
+        <section class="board" aria-label="Suivi des courses">
+            <div class="column" data-column="a_faire">
+                <div class="column-head">
+                    <h2>À faire</h2>
+                    <span id="count-a_faire" class="count">0</span>
+                </div>
+                <div id="desktop-a_faire" class="task-list"></div>
+            </div>
+
+            <div class="column" data-column="en_cours">
+                <div class="column-head">
+                    <h2>En cours</h2>
+                    <span id="count-en_cours" class="count">0</span>
+                </div>
+                <div id="desktop-en_cours" class="task-list"></div>
+            </div>
+
+            <div class="column" data-column="termine">
+                <div class="column-head">
+                    <h2>Terminé</h2>
+                    <span id="count-termine" class="count">0</span>
+                </div>
+                <div id="desktop-termine" class="task-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js?v=20260601-1"></script>
+</body>
+</html>

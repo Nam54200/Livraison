@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#27533f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Courses">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Mes courses</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/icon-180.png">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-view="mobile">
+    <header class="mobile-header">
+        <div>
+            <p class="eyebrow">Téléphone</p>
+            <h1>Mes courses</h1>
+        </div>
+        <div class="header-actions">
+            <button id="notify-button" class="icon-button" type="button" aria-label="Activer les notifications">
+                <span aria-hidden="true">!</span>
+            </button>
+            <button class="icon-button theme-toggle" data-theme-toggle type="button" aria-label="Activer le mode sombre">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="mobile-shell">
+        <div class="mobile-filters">
+            <nav class="period-tabs" aria-label="Demi-journée">
+                <button class="period-tab active" data-period-filter="matin" type="button">Matin</button>
+                <button class="period-tab" data-period-filter="apres_midi" type="button">Après-midi</button>
+            </nav>
+
+            <nav class="tabs" aria-label="Filtres">
+                <button class="tab active" data-status-filter="all" type="button">Toutes</button>
+                <button class="tab" data-status-filter="a_faire" type="button">À faire</button>
+                <button class="tab" data-status-filter="en_cours" type="button">En cours</button>
+                <button class="tab" data-status-filter="termine" type="button">Terminé</button>
+            </nav>
+        </div>
+
+        <section id="mobile-list" class="mobile-list" aria-live="polite"></section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js?v=20260601-1"></script>
+</body>
+</html>
