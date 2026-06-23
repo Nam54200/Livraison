@@ -679,6 +679,7 @@ h3 {
 .icon-button {
     display: inline-grid;
     place-items: center;
+    flex: 0 0 auto;
     width: 44px;
     height: 44px;
     border-color: var(--border);
@@ -686,6 +687,16 @@ h3 {
     color: var(--green);
     font-size: 1rem;
     font-weight: 900;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.icon-button:hover {
+    border-color: var(--green-2);
+}
+
+.view-switch {
+    font-size: 0.78rem;
 }
 
 .mobile-task {

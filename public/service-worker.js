@@ -1,6 +1,7 @@
-const CACHE_NAME = "courses-livreur-v1";
+const CACHE_NAME = "courses-livreur-v2";
 const APP_SHELL = [
     "/telephone",
+    "/ordinateur",
     "/styles.css",
     "/app.js?v=20260601-1",
     "/manifest.webmanifest",
